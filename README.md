@@ -141,7 +141,8 @@ cd backend
 Виджет комментариев собирается как отдельный frontend bundle:
 
 ```sh
-npm --prefix widget-frontend install
+npm --prefix widget-frontend ci
+npm --prefix widget-frontend test
 npm --prefix widget-frontend run check
 npm --prefix widget-frontend run build
 ```
@@ -196,7 +197,8 @@ Loader не рендерит форму и не хранит bearer на стр�
 Admin frontend находится в каталоге `frontend/admin`.
 
 ```sh
-npm --prefix frontend/admin install
+npm --prefix frontend/admin ci
+npm --prefix frontend/admin test
 npm --prefix frontend/admin run build
 npm --prefix frontend/admin run lint
 ```
@@ -220,11 +222,17 @@ curl http://localhost/api/health
 Проверить frontend-сборки:
 
 ```sh
+npm --prefix frontend/admin test
+npm --prefix frontend/admin run lint
+npm --prefix frontend/admin run build
+npm --prefix widget-frontend test
 npm --prefix widget-frontend run check
 npm --prefix widget-frontend run build
-npm --prefix frontend/admin run build
-npm --prefix frontend/admin run lint
 ```
+
+Тесты admin frontend и виджета выполняются локально на Node.js 24 после установки зависимостей через `npm ci` в соответствующем каталоге (или `npm --prefix <каталог> ci` из корня проекта). В GitHub Actions при открытии pull request в `main` и при добавлении в него коммитов запускаются unit-тесты, линтер/проверка типов и сборки frontend, а также backend-тесты и остальные проверки workflow.
+
+Например, [`config.test.ts`](widget-frontend/src/widget/config.test.ts) проверяет нормализацию корректного URL виджета и отказ от URL с credentials.
 
 ## Troubleshooting
 

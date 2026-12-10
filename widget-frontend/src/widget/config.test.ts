@@ -18,3 +18,10 @@ it("отклоняет frame URL с credentials", () => {
     "https://user:password@widget.example/frame"
   )).toThrow("must not contain credentials");
 });
+
+it("отклоняет frame URL с недопустимой схемой", () => {
+  expect(() => getFrameBaseUrl(
+    "https://api.example/api",
+    "javascript:alert(1)"
+  )).toThrow("must use HTTP(S)");
+});
