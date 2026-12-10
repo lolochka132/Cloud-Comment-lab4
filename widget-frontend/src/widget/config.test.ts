@@ -9,7 +9,7 @@ it("сохраняет Pages base path и удаляет query, fragment и за
     "https://api.example/api",
     undefined,
     "https://cloud-comment-team.github.io/Cloud-Comment/?source=deploy#frame"
-  )).toBe("https://cloud-comment-team.github.io/Cloud-Comment/incorrect");
+  )).toBe("https://cloud-comment-team.github.io/Cloud-Comment");
 });
 
 it("отклоняет frame URL с credentials", () => {
